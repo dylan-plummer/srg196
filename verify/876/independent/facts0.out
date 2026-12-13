@@ -1,0 +1,5 @@
+mask 0 marked 45 unmarked 28 half pairs (ordered) 540
+max number of single contacts at one slot 6 distribution Counter({6: 786})
+F3: min over ordered pairs of #distinct slots of s used by good sites = 9
+F4: triples checked 62172 min #unmarked further sites with 3 distinct slots = 9
+F5: failures [] 0 min #witnesses 36

@@ -1,0 +1,501 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[section]{placeins}
+\usepackage{lmodern}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amssymb,amsmath,mathtools}
+\usepackage{booktabs}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={A negative regular symmetric Hadamard matrix of order 196 and an equiangular tight frame of 876 vectors},pdfauthor={Dylan Plummer}}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,decorations.pathreplacing}
+% Okabe--Ito colors used by the figures
+\definecolor{pA}{HTML}{0072B2}\definecolor{pB}{HTML}{E69F00}\definecolor{pC}{HTML}{009E73}
+\definecolor{pD}{HTML}{CC79A7}\definecolor{pE}{HTML}{56B4E9}\definecolor{pF}{HTML}{D55E00}
+\setlength{\emergencystretch}{1.5em}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\F}{\mathbb{F}_7}
+\newcommand{\one}{\mathbf{1}}
+\DeclareMathOperator{\srg}{srg}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\RSHCD}{RSHCD}
+\DeclareMathOperator{\sg}{sg}
+
+\title[$\RSHCD(196,-)$ and an ETF of $876$ vectors]{A negative regular symmetric Hadamard matrix of order $196$ and an equiangular tight frame of $876$ vectors}
+\author{Dylan Plummer}
+\date{13 December 2026}
+
+\begin{document}
+
+\begin{abstract}
+We construct a symmetric Hadamard matrix of order $196$ with diagonal $+1$ and constant row sum $-14$. This settles the existence of $\RSHCD(196,-)$, the smallest open case, and gives strongly regular graphs with parameters $(196,90,40,42)$ and $(196,105,56,56)$. Seven copies of a $28\times28$ matrix $X_0$ with $X_0^2=7X_0$ give every pair of the $49$ points of $\mathbb F_7^2$ exactly one $\pm1$ entry, and Hadamard matrices of order $4$ at the points, chosen so that together their column sums form an eigenvector, complete the construction. The resulting family contains exactly $99{,}952$ pairwise non-isomorphic $\srg(196,90,40,42)$. The same local principle, with Hadamard matrices of order $12$ at $73$ points, gives a real equiangular tight frame of $876$ vectors in $\R^{365}$ and strongly regular graphs for three open parameter sets on $875$ and $876$ vertices and their complements, in at least $5040^{73}$ isomorphism classes each. Both existence proofs can be checked by hand.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+A Hadamard matrix is \emph{regular symmetric with constant diagonal} if it is symmetric with constant diagonal and constant row sums. After a sign change the diagonal is $+1$; the order is then $4u^2$, the row sum is $2\varepsilon u$ with $\varepsilon=\pm1$, and one writes $\RSHCD(4u^2,\varepsilon)$. If $M$ is an $\RSHCD(4u^2,-)$, then $\tfrac12(J+M)-I$ is a strongly regular graph with parameters $(4u^2,2u^2-u-1,u^2-u-2,u^2-u)$, and $\tfrac12(J-M)$ is one with parameters $(4u^2,2u^2+u,u^2+u,u^2+u)$, the incidence matrix of a symmetric design with a polarity without absolute points~\cite{GS70,BH12}.
+
+Brouwer's table~\cite{BrTab} records $\RSHCD(4u^2,-)$ for every $u\le18$ except $u=7,11,13,15,17$ (the case $u=5$ is due to J{\o}rgensen and Klin~\cite{JK03}), so $u=7$ is the smallest open case. Its existence was claimed in~\cite[Theorem~8.2.26(iii)]{IS06} and quoted in~\cite[\S10.5.1]{BH12}; Cohen and Pasechnik~\cite[\S7]{CP17} could not reproduce the construction, and the errata to~\cite{BH12} correct $(196,\pm1)$ to $(196,1)$ on p.~160.
+
+\begin{theorem}\label{thm:196}
+There is a symmetric Hadamard matrix of order $196$ with diagonal $+1$ and all row sums $-14$. Consequently there are strongly regular graphs with parameters $(196,90,40,42)$ and $(196,105,56,56)$, and a symmetric $2$-$(196,105,56)$ design with a polarity without absolute points.
+\end{theorem}
+
+The proof (Section~\ref{sec:196}) uses only matrices of orders $4$ and $28$ and arithmetic modulo $7$. One column of the local Hadamard matrix may be negated independently at each of $21$ fixed sites.
+
+\begin{theorem}\label{thm:count196}
+These $2^{21}$ variants give exactly $99{,}952$ pairwise non-isomorphic strongly regular graphs with parameters $(196,90,40,42)$. Of these, $99{,}822$ have trivial automorphism group, $126$ have automorphism group of order $3$, two of order $7$ and two of order $21$.
+\end{theorem}
+
+The construction is an instance of a local principle (Section~\ref{sec:principle}) that also gives a second result. Real equiangular tight frames (ETFs) are equivalent to regular two-graphs~\cite{HP04,Sei76,Tay77}. The table of Fickus and Mixon~\cite{FM16} lists no construction for $876$ vectors in $\R^{365}$, and Brouwer's table lists the corresponding strongly regular graphs, with parameters $(875,432,210,216)$, $(876,420,198,204)$ and $(876,425,208,204)$, as open, asking whether they come from a regular two-graph.
+
+\begin{theorem}\label{thm:876}
+There is a real equiangular tight frame of $876$ vectors in $\R^{365}$. Consequently there are strongly regular graphs with parameters
+\[
+(875,432,210,216),\qquad(876,420,198,204),\qquad(876,450,228,234)
+\]
+and the complementary parameters, and for each of these six parameter sets there are at least $5040^{73}>1.89\cdot10^{270}$ pairwise non-isomorphic such graphs.
+\end{theorem}
+
+Section~\ref{sec:count196} proves Theorem~\ref{thm:count196} and Section~\ref{sec:876} proves Theorem~\ref{thm:876}; in both counts the main step recovers the sites from the graph. The finite checks used in the counts are collected in Lemmas~\ref{lem:facts196} and~\ref{lem:facts}; everything else is proved in the text.
+
+\section{The local principle}\label{sec:principle}
+
+A \emph{Seidel matrix} is a symmetric matrix with zero diagonal and off-diagonal entries $\pm1$. A graph with adjacency matrix $A$ has Seidel matrix $S=J-I-2A$, and switching with respect to a vertex set corresponds to $S\mapsto DSD$ for a diagonal $\pm1$ matrix $D$. A Seidel matrix with exactly two eigenvalues defines a regular two-graph~\cite{Sei76,Tay77}.
+
+Fix integers $h,d,c\ge1$ and $\varepsilon\in\{1,-1\}$ such that a Hadamard matrix of order $h$ exists. Let $V$ be a finite set of \emph{sites}. Each site $s$ carries $h$ \emph{slots}, indexing the rows and columns of a symmetric matrix $X$ of order $N=h|V|$, and $h$ \emph{vertices}, forming a set $U_s$; the final matrices are indexed by the vertices. Write $X_{st}$ for the $h\times h$ block of $X$ with rows at $s$ and columns at $t$, and $E_{jj}$ for the diagonal matrix unit at slot $j$. A real $h\times h$ matrix is a \emph{unit contact} if either it has exactly one nonzero entry, equal to $\pm1$ (a \emph{single} contact), or it vanishes outside two rows and two columns, where it equals $\tfrac12K$ for a Hadamard matrix $K$ of order $2$ (a \emph{half} contact). Consider the rules
+\begin{enumerate}
+\item[(R1)] $X^2=cX$;
+\item[(R2)] for every site $s$, $X_{ss}=dI+\varepsilon E_{jj}$ for one slot $j=j(s)$, the \emph{heavy} slot at $s$;
+\item[(R3)] for all sites $s\ne t$, $X_{st}$ is a unit contact.
+\end{enumerate}
+In practice $X$ is a direct sum of small symmetric matrices $X_i$ with $X_i^2=cX_i$ placed on disjoint sets of slots. Then (R1) holds automatically, and (R2), (R3) are conditions on how the pieces meet the sites (Figure~\ref{fig:shape}).
+
+\begin{lemma}\label{lem:principle}
+Let $X$ satisfy (R1)--(R3), let $H_s$ be a Hadamard matrix of order $h$ for each site $s$, with rows indexed by $U_s$ and columns by the slots at $s$, and let $H=\bigoplus_s H_s$. Put $\alpha=dh+\varepsilon$ and $G=HXH^{\top}$. Then $G$ has diagonal entries $\alpha$, its off-diagonal entries are $\pm1$, and $G^2=chG$. Hence $S=G-\alpha I$ is a Seidel matrix with $S^2=(ch-2\alpha)S+\alpha(ch-\alpha)I$ and eigenvalues $ch-\alpha$ and $-\alpha$, and $G/\alpha$ is the Gram matrix of a real ETF of $N$ vectors in dimension $N\alpha/(ch)$.
+\end{lemma}
+
+\begin{proof}
+Since $H^{\top}H=hI$, $G^2=hHX^2H^{\top}=chG$. Write $h_j$ for column $j$ of $H_s$ and $h'_k$ for column $k$ of $H_t$. The diagonal block of $G$ at $s$ is $H_s(dI+\varepsilon E_{jj})H_s^{\top}=dhI+\varepsilon h_jh_j^{\top}$, with diagonal $dh+\varepsilon$ and off-diagonal entries $\pm1$. For $s\ne t$, a single contact gives the block $\pm h_jh_k'^{\top}$. A half contact gives $\tfrac12[h_j,h_{j'}]\,K\,[h'_k,h'_{k'}]^{\top}$, where $[\cdot,\cdot]$ denotes the matrix with these two columns; for a fixed row $x$, the vector $K^{\top}(h_j(x),h_{j'}(x))^{\top}$ has one entry $0$ and one entry $\pm2$, so every entry of the block is $\pm1$. The identity for $S^2$ follows from $G^2=chG$. Finally $X$ is positive semidefinite, being symmetric with $X^2=cX$, so $G\succeq0$ has the single nonzero eigenvalue $ch$ and rank $\operatorname{tr}G/(ch)=N\alpha/(ch)$.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\input{figures/fig_shape.tikz}
+\caption{The local principle for Theorem~\ref{thm:196}, drawn on four of the $49$ sites with all four slots and vertices of each. Every pair of sites has one contact in $X$; conjugating by a Hadamard matrix of order $4$ at every site spreads it over a whole $4\times4$ block of signs.}\label{fig:shape}
+\end{figure}
+
+The next lemma gives $\pm1$ eigenvectors of $S$, and hence regular graphs in the switching class.
+
+\begin{lemma}\label{lem:sign}
+In the setting of Lemma~\ref{lem:principle}, let $v\in\R^N$ and suppose that $X(H^{\top}v)=\theta H^{\top}v$. Then $Sv=(h\theta-\alpha)v$. In particular:
+\begin{enumerate}
+\item[(a)] if $w$ has exactly one nonzero entry at each site, equal to $\pm1$, and $Xw=\theta w$, then $v=Hw$ is a $\pm1$ vector with $Sv=(h\theta-\alpha)v$;
+\item[(b)] if the vector $w=H^{\top}\one$ of column sums of the matrices $H_s$ satisfies $Xw=\theta w$, then $S\one=(h\theta-\alpha)\one$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Since $HH^{\top}=hI$, $Gv=HX(H^{\top}v)=\theta HH^{\top}v=h\theta v$. In (a), $H^{\top}v=hw$, and the restriction of $v$ to $U_s$ is $\pm$ a column of $H_s$.
+\end{proof}
+
+Theorem~\ref{thm:876} uses (a), where the eigenvector is chosen first; Theorem~\ref{thm:196} uses (b), where the matrices $H_s$ are chosen to fit an eigenvector.
+
+\begin{corollary}\label{cor:hadamard}
+In the setting of Lemma~\ref{lem:principle}, suppose $ch=2\alpha+2$. Then $M=I-S$ is a symmetric Hadamard matrix of order $N=(\alpha+1)^2$ with diagonal $+1$. If $v$ is a $\pm1$ vector with $Sv=(\alpha+2)v$, then $D_vMD_v$, where $D_v=\diag(v)$, is an $\RSHCD(N,-)$.
+\end{corollary}
+
+\begin{proof}
+Here $S^2=2S+\alpha(\alpha+2)I$, so $M^2=I-2S+S^2=(\alpha+1)^2I$. As $M$ has entries $\pm1$, the diagonal of $M^2$ is $N$, so $N=(\alpha+1)^2$. Finally $D_vMD_v\one=D_vMv=-(\alpha+1)\one$.
+\end{proof}
+
+\section{Order 196}\label{sec:196}
+
+\subsection{The piece}
+Let $R=\{1,2,4\}$ be the nonzero squares of $\F$ and $L=\{0\}\cup R$. Let $z$ be the $7\times7$ permutation matrix with $z_{x,x+1}=1$, and for a polynomial $f$ in $z$ write $\bar f$ for $f(z^{-1})=f^{\top}$. For $a\in R$ put
+\[
+\delta_a=3-z^a-z^{-a},\qquad p_a=z^a+z^{4a}-z^{5a},\qquad q_a=1+p_a,
+\]
+where a scalar stands for that multiple of $I_7$. Let $X_0$ be the symmetric $28\times28$ matrix with rows and columns indexed by $L\times\F$ whose $7\times7$ blocks are
+\[
+(X_0)_{00}=4,\qquad (X_0)_{aa}=\delta_a,\qquad (X_0)_{a,2a}=p_a,\qquad (X_0)_{a,0}=q_a\qquad(a\in R),
+\]
+with the remaining blocks determined by symmetry (Figure~\ref{fig:overview}(a)). Each pair of distinct labels occurs exactly once here, since $a\mapsto2a$ permutes $R$ cyclically.
+
+\begin{lemma}\label{lem:X0}
+$X_0^2=7X_0$.
+\end{lemma}
+
+\begin{proof}
+Collecting powers of $z$ modulo $z^7-1$ gives
+\[
+\begin{aligned}
+ 16+\textstyle\sum_{a\in R}q_a\bar q_a&=28,&
+ \delta_1^2+p_1\bar p_1+p_4\bar p_4+q_1\bar q_1&=7\delta_1,\\
+ (\delta_1+\delta_2)p_1+\bar p_4\bar p_2+q_1\bar q_2&=7p_1,&
+ (\delta_1+4)q_1+p_1q_2+\bar p_4 q_4&=7q_1 .
+\end{aligned}
+\]
+These are the blocks $(0,0)$, $(1,1)$, $(1,2)$ and $(1,0)$ of $X_0^2=7X_0$. The substitution $z\mapsto z^2$, $a\mapsto 2a$ maps the definitions to themselves and gives the blocks $(2,2),(4,4),(2,4),(4,1),(2,0),(4,0)$, and the remaining blocks follow by symmetry.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\input{figures/fig_overview.tikz}
+\caption{The construction of Section~\ref{sec:196}; colors mark the labels $0,1,2,4$ (vermilion, blue, green, orange). (a) The piece $X_0$: the heavy block $4I$, the blocks $\delta_a$ on the diagonal, and the blocks $p_a,q_a$ and their transposes between labels. (b) The $49$ sites in seven layers; copy $0$ of $X_0$ supplies the label $a$ in layer $a$, and copy $t$ is its translate. (c) The contacts of one site (black): in its own layer the blocks $\delta_a$ reach the sites at distance $\pm a$; in a layer at distance $a\in R$ (drawn for $a=1$) the supports of $\bar q_a$ (four sites, heavy label) and $p_a$ (three sites) are complementary. (d) The two kinds of local Hadamard matrix; their column sums form the eigenvector $w$.}\label{fig:overview}
+\end{figure}
+
+\subsection{Seven copies on 49 sites}
+The sites are the points $(y,x)\in\F^2$, and each site has four slots labeled by $L$. Let $X$ be the direct sum of seven copies of $X_0$, indexed by $t\in\F$, where the row $(a,x)$ of copy $t$ is the slot labeled $a$ at the site $(t+a,x)$. Every slot is used exactly once: the layer $\{y\}\times\F$ receives the label $a$ from copy $y-a$.
+
+\begin{proposition}\label{prop:link}
+$X$ satisfies (R1)--(R3) with $h=4$, $d=3$, $\varepsilon=1$ and $c=7$. The heavy slot at every site is the slot labeled $0$, and every contact is single.
+\end{proposition}
+
+\begin{proof}
+(R1) holds copy by copy. The slot labeled $a$ at $(y,x)$ lies in copy $y-a$, so two slots at one site lie in different copies, and the diagonal block at a site is $\diag(4,3,3,3)=3I+E_{00}$. Two slots, labeled $a$ at $(y,x)$ and $b$ at $(y',x')$, can only be linked if $y-a=y'-b$. If $y=y'$, then $a=b$, the block $(X_0)_{00}=4I$ links nothing, and $\delta_a$ links the two sites exactly when $x'-x=\pm a$; every nonzero difference is $\pm a$ for exactly one $a\in R$. If $y\ne y'$, we may assume $y'-y=r\in R$. Then $b-a=r$, so $(a,b)$ is $(0,r)$ or $(r,2r)$: these are the only pairs in $L^2$ with difference $r$. The corresponding blocks $\bar q_r$ and $p_r$ are supported on the differences $x'-x$ in $r\{0,2,3,6\}$ and $r\{1,4,5\}$, which partition $\F$. In all cases the two sites have exactly one contact, an entry $\pm1$.
+\end{proof}
+
+By Lemma~\ref{lem:principle}, $\alpha=13$ and $ch=28=2\alpha+2$, so Corollary~\ref{cor:hadamard} applies with $N=196$, and $S=G-13I$ has eigenvalues $15$ and $-13$. (Real ETFs of $196$ vectors in $\R^{91}$ were known, for instance from $\RSHCD(196,+)$ or a quasi-symmetric $2$-$(91,7,1)$ design~\cite[Table~1]{FM16}; we have not compared the ETF with Gram matrix $G/13$ with those.) What remains is a $\pm1$ eigenvector for $15$, and we take it to be $\one$.
+
+\subsection{The eigenvector}
+For a site $s=(y,x)$ put $\nu(s)=x-4y$, and define $w\in\Z^{196}$ by its four entries at $s$,
+\[
+w_s=\begin{cases}4e_{2\nu(s)},&\nu(s)\in R,\\-2\cdot\one,&\nu(s)\notin R,\end{cases}
+\]
+where $e_\ell$ is the unit vector at the slot labeled $\ell$.
+
+\begin{proposition}\label{prop:w}
+$Xw=7w$.
+\end{proposition}
+
+\begin{proof}
+The slot $(a,x)$ of copy $t$ lies at the site $(t+a,x)$, whose value of $\nu$ is $k-4a$ with $k=x-4t$. So the restriction of $w/2$ to copy $t$ is $\omega(x-4t)$, where $\omega_a(k)$ is given by the table
+\[
+\begin{array}{c|rrrrrrr}
+a\backslash k&0&1&2&3&4&5&6\\\midrule
+0 &-1&0&0&-1&0&-1&-1\\
+1 &-1&2&-1&-1&-1&0&0\\
+2 &-1&-1&2&0&-1&0&-1\\
+4 &-1&-1&-1&0&2&-1&0
+\end{array}
+\]
+The blocks of $X_0$ are circulants and commute with translation, so it suffices to show $X_0\omega=7\omega$. With $(z\omega_a)(k)=\omega_a(k+1)$, collecting terms gives
+\[
+4\omega_0+\textstyle\sum_{a\in R}\bar q_a \omega_a=7\omega_0,\qquad
+\delta_1\omega_1+p_1\omega_2+\bar p_4\omega_4+q_1\omega_0=7\omega_1,
+\]
+and the substitution $a\mapsto2a$, $k\mapsto2k$ maps the table to itself and gives the rows $2$ and $4$.
+\end{proof}
+
+\subsection{The local Hadamard matrices}
+Let $C_4=J_4-2I_4$, with rows and columns indexed by $L$; it is a Hadamard matrix. At the site $s$ put
+\[
+H_s=\begin{cases}\diag(C_4e_{2\nu(s)})\,C_4,&\nu(s)\in R,\\-C_4,&\nu(s)\notin R.\end{cases}
+\]
+If $\nu(s)\in R$, column $2\nu(s)$ of $H_s$ is $\one$ and the other three columns are orthogonal to it, so the column sums are $4e_{2\nu(s)}$. If $\nu(s)\notin R$, every column of $-C_4$ sums to $-2$. Hence $H^{\top}\one=w$ (Figure~\ref{fig:overview}(d)). At each of the $21$ sites with $\nu(s)\in R$ we may also negate column $0$ of $H_s$; this keeps $H_s$ a Hadamard matrix and keeps $H^{\top}\one=w$, since column $0$ is then balanced. For a set $Z$ of such sites write $H^Z$ for the resulting matrix, so that $H=H^\varnothing$, and call the graph $A$ built from $H^Z$ below the \emph{graph of $H^Z$}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:196}]
+Let $G=H^ZX(H^Z)^{\top}$ and $M=14I-G$. By Proposition~\ref{prop:link}, Lemma~\ref{lem:principle} and Corollary~\ref{cor:hadamard}, $M$ is a symmetric Hadamard matrix of order $196$ with diagonal $+1$. By Proposition~\ref{prop:w} and Lemma~\ref{lem:sign}(b), $S\one=15\cdot\one$, so $M\one=-14\cdot\one$. Put $A=\tfrac12(J+M)-I$ and $A'=J-I-A=\tfrac12(J-M)$. From $M^2=196I$ and $MJ=JM=-14J$,
+\[
+A\one=90\cdot\one,\quad A^2=48I-2A+42J,\qquad A'\one=105\cdot\one,\quad A'^2=49I+56J ,
+\]
+the strongly regular identities for $(196,90,40,42)$ and $(196,105,56,56)$. As $A'$ is symmetric with zero diagonal, it is the incidence matrix of the design, with the identity as a polarity without absolute points.
+\end{proof}
+
+\section{Counting the graphs of order 196}\label{sec:count196}
+
+Number the vertices at a site $s$ by $L$, like the rows of $C_4$. For distinct sites $i,t$ let $f(i,t)\in L$ be the label of the slot at $i$ that carries the contact of $i$ with $t$, and $\sg(i,t)=\pm1$ the sign of that entry of $X$. By Lemma~\ref{lem:principle}, the block of $M=14I-G$ from site $i$ to site $t$ is
+\begin{equation}\label{eq:block196}
+M_{it}=-\sg(i,t)\,h^{(i)}_{f(i,t)}\bigl(h^{(t)}_{f(t,i)}\bigr)^{\top},
+\end{equation}
+where $h^{(s)}_\ell$ is column $\ell$ of $H^Z_s$, and $M_{ii}=2I-h^{(i)}_0h^{(i)\top}_0$.
+
+\emph{Symmetries.} Let $\Gamma$ be the group of the $21$ maps $\gamma_{\lambda,b}\colon(y,x)\mapsto(\lambda y+b,\lambda x+4b)$ with $\lambda\in R$, $b\in\F$. It acts on vertices by $(y,x,a)\mapsto(\lambda y+b,\lambda x+4b,\lambda a)$, and on the $21$ sites with $\nu\in R$, with coordinates $(y,\nu)\mapsto(\lambda y+b,\lambda\nu)$, regularly.
+
+\begin{lemma}\label{lem:lift196}
+Each $\gamma\in\Gamma$ is an isomorphism from the graph of $H^Z$ to the graph of $H^{\gamma Z}$.
+\end{lemma}
+
+\begin{proof}
+Multiplying all labels and coordinates by $\lambda\in R$ maps $\delta_a,p_a,q_a$ to $\delta_{\lambda a},p_{\lambda a},q_{\lambda a}$, so $X$ is invariant under $(y,x,a)\mapsto(\lambda y,\lambda x,\lambda a)$, and it is invariant under all translations of the sites. The value $\nu$ becomes $\lambda\nu$, and $\diag(C_4e_{2\nu})C_4$ becomes $\diag(C_4e_{2\lambda\nu})C_4$ after relabeling rows and columns by $\ell\mapsto\lambda\ell$, since $C_4$ is invariant under any simultaneous permutation. So $\gamma$ maps $H^Z$ to $H^{\gamma Z}$ and $G$ to the corresponding matrix.
+\end{proof}
+
+\emph{Recovering the sites.} Every Hadamard matrix of order $4$ arises from $C_4$ by permuting and negating rows and columns, so, like $C_4$, it has all column products equal and all row products equal (the two common values may differ), and two distinct rows agree in exactly two positions; for a $2$-subset $\Delta\subset L$ let $\chi_\Delta(\ell)=1$ for $\ell\in\Delta$ and $-1$ otherwise. For four distinct vertices $x_1,\dots,x_4$ put $\Sigma=\bigl|\sum_v\prod_{k=1}^4M_{x_kv}\bigr|$, the sum running over all vertices $v$.
+
+\begin{lemma}\label{lem:facts196}
+The following hold.
+\begin{enumerate}
+\item[(G1)] For distinct sites $i,j$, $f(t,i)\ne f(t,j)$ for at least $28$ sites $t\notin\{i,j\}$.
+\item[(G2)] For distinct sites $i,j$ and $2$-subsets $\Delta,\Delta'\subset L$, $\bigl|\sum_{t\ne i,j}\chi_\Delta(f(i,t))\chi_{\Delta'}(f(j,t))\bigr|\le15$.
+\item[(G3)] Call a site $t$ outside a set $\mathcal Q$ of four sites \emph{null} for $\mathcal Q$ if the labels $f(t,i)$, $i\in\mathcal Q$, are neither four distinct labels nor all of even multiplicity. Every set of four sites has at least $18$ null sites, except the $49$ translates of $\mathcal P_0=\{(j,j):j=0,1,2,5\}$.
+\item[(G4)] For $m\in\F$ let $\mathcal P_m=\mathcal P_0+(0,m)$, and call a site $t\notin\mathcal P_m$ \emph{retained} if the labels $f(t,i)$, $i\in\mathcal P_m$, all have even multiplicity ($\eta_t=1$), or are distinct with $\nu(t)\notin R$ ($\eta_t=-1$). For all functions $\chi_i\colon L\to\{\pm1\}$, $i\in\mathcal P_m$, the less frequent sign among the values $\eta_t\prod_{i\in\mathcal P_m}\sg(i,t)\chi_i(f(i,t))$ on the retained sites occurs at least $4$ times.
+\end{enumerate}
+\end{lemma}
+
+These are exhaustive checks on the $49$ sites: (G1) and (G2) over pairs of sites, (G3) over the $\binom{48}{3}$ sets containing $(0,0)$, using that $f$ and $\sg$ are invariant under all translations of $\F^2$, and (G4) over $2^{12}$ functions normalized by $\chi_i(0)=1$. (The minima in (G4) are $5,5,4,5,4,4,6$ for $m=0,\dots,6$.)
+
+\begin{lemma}\label{lem:sites196}
+For every $Z$, four distinct vertices have $\Sigma=188$ if and only if they form a site.
+\end{lemma}
+
+\begin{proof}
+For a site $i$, by~\eqref{eq:block196} the product of the four rows at an outside site $t$ is the common column product $\xi$ of $H^Z_i$, and inside the site the product of the four rows of $2I-h_0h_0^{\top}$ is $-\prod_kh_0(k)=-\xi$. So $\Sigma=192-4=188$.
+
+Conversely, by~\eqref{eq:block196} the product of the four rows at a site $t$ containing none of the chosen vertices is $\pm$ the entrywise product of the columns $f(t,i)$ of $H^Z_t$, one for each chosen vertex, with $i$ its site. Repeated columns cancel; a product of two distinct columns sums to $0$ and a product of all four columns is constant. So such a site contributes $\pm4$ if the labels are four distinct ones or all of even multiplicity, and $0$ otherwise, and three zeros give $\Sigma\le184$. Sort the chosen vertices by site; apart from a single site there are three cases.
+\begin{itemize}
+\item \emph{Two sites $i,j$ of odd multiplicity} (patterns $3+1$ and $2+1+1$). The contribution of $t$ vanishes when $f(t,i)\ne f(t,j)$, which by (G1) happens at $28$ sites, at most one of which contains a chosen vertex.
+\item \emph{Two sites $i,j$ of multiplicity two.} At every other site the columns cancel and the contribution is $4\chi_\Delta(f(i,t))\chi_{\Delta'}(f(j,t))$, where $\Delta,\Delta'$ are the labels on which the two chosen rows at $i$, respectively $j$, agree. By (G2), and as the eight positions at $i$ and $j$ contribute at most $8$, $\Sigma\le4\cdot15+8=68$.
+\item \emph{Four sites.} By (G3) there are $18$ zeros unless the sites form a translate of $\mathcal P_0$. A translation $(y,x)\mapsto(y+b,x+4b)$ lies in $\Gamma$ and maps the family $\{H^Z\}$ to itself (Lemma~\ref{lem:lift196}), so we may assume the sites form some $\mathcal P_m$. At a retained site the contribution is $4\eta_t\prod_i\sg(i,t)\chi_i(f(i,t))$, where $\chi_i$ is the row of $H^Z_i$ of the chosen vertex: an even product of columns is $\one$, and the product of all four columns of $-C_4$ is $-\one$. The sum in $\Sigma$ has $196$ terms $\pm1$, and by (G4) each sign occurs at four or more retained sites, so each sign occurs in at least $16$ terms and $\Sigma\le196-2\cdot16=164$.\qedhere
+\end{itemize}
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:count196}]
+Let $\psi$ be an isomorphism from the graph of $H^Z$ to that of $H^{Z'}$. It preserves $M=2A+2I-J$ and so, by Lemma~\ref{lem:sites196}, maps sites to sites.
+At a site $i$, the column spaces of the blocks $M_{it}$, $t\ne i$, are the lines spanned by the columns of $H^Z_i$, by~\eqref{eq:block196}. All four labels occur as some $f(i,t)$, and the four lines are distinct. The line of label $0$ is distinguished as the column space of $2I-M_{ii}$. Joining the two ends of each contact recovers the unsigned off-diagonal support of $X$, whose connected components are the seven copies of $X_0$: within a copy each nonzero label forms a $7$-cycle through $\delta_a$, and the three cycles meet the label $0$ through the blocks $q_a$. The slot labeled $0$ at $(y,x)$ lies in copy $y$, and the other three in the copies $y-R$. So $\psi$ induces a permutation of the copies preserving the tournament with arcs $t\to y$ for $y-t\in R$. Its automorphisms are the $21$ maps $t\mapsto\lambda t+b$ with $\lambda\in R$: an automorphism fixing $0$ preserves the out-neighbors $R$ of $0$, which form the directed triangle $1\to2\to4\to1$, so after multiplying by some $\lambda\in R$ it fixes $0$ and $R$ pointwise, and then it fixes $3$, $5$ and $6$, whose in-neighbors in $R$ are $\{1,2\}$, $\{1,4\}$ and $\{2,4\}$.
+
+Composing with an element of $\Gamma$ (Lemma~\ref{lem:lift196}), we may assume that $\psi$ fixes every copy. Then it fixes every layer $\{y\}\times\F$ and every label, since the slot labeled $a$ at a site in layer $y$ lies in copy $y-a$. Within a layer the contacts of label $1$ form a $7$-cycle, so $\psi$ acts on $x$ by $x\mapsto\pm x+g_y$. The sites with $\nu\in R$ are those where one of the four lines is spanned by $\one$, so $\psi$ preserves the set $4y+R$ in each layer. No nontrivial rotation of a $7$-cycle preserves a $3$-set, and a reflection preserving $R$ would fix its centroid $0$ and map $R$ to $-R\ne R$. So $\psi$ fixes every site and every line.
+
+Let $P_i$ be the permutation of the vertices at site $i$ induced by $\psi$. Then $P_iH^Z_i=H^{Z'}_iF_i$ for a diagonal sign matrix $F_i$. By~\eqref{eq:block196}, the signs of $F$ at the two ends of each contact agree, so $F$ is constant on each copy. Every copy contains a slot at a site with $\nu\notin R$, where $H^Z_i=H^{Z'}_i=-C_4$ has all column sums $-2$ and hence $F_i=I$. So $P_iH^Z_i=H^{Z'}_i$. Negating column $0$ reverses the common row product, which a row permutation cannot do, so $H^Z_i=H^{Z'}_i$ and $P_i=I$. Hence $Z=Z'$ and $\psi$ is the identity.
+
+So the isomorphism classes are the orbits of $\Gamma$ on the $2^{21}$ sets $Z$, and the automorphism group of each graph is the stabilizer of $Z$. The six elements of order $7$ have three cycles on the $21$ sites, and the $14$ elements of order $3$ have seven. By Burnside's lemma there are $(2^{21}+6\cdot2^3+14\cdot2^7)/21=99{,}952$ orbits. The two constant sets are fixed by $\Gamma$. The subgroup of order $7$ fixes $8$ sets and each of the seven subgroups of order $3$ fixes $128$; any two distinct nontrivial proper subgroups generate $\Gamma$. This gives $(8-2)/3=2$ orbits with stabilizer of order $7$, $7\cdot126/7=126$ with stabilizer of order $3$, and the remaining $99{,}822$ with trivial stabilizer.
+\end{proof}
+
+Table~\ref{tab:196} lists invariants of six of the graphs, for independent checking. The set $Z$ is given as a $21$-bit mask in which bit $3y+j$ stands for the site $(y,4y+2^j)$, $0\le j\le2$.
+
+\begin{table}[htb]
+\centering
+\begin{tabular}{crr}
+\toprule
+mask&$4$-cliques&$|\Aut|$\\
+\midrule
+\texttt{0x000000}&492604&21\\
+\texttt{0x1fffff}&491806&21\\
+\texttt{0x049249}&492394&7\\
+\texttt{0x000007}&492550&3\\
+\texttt{0x000001}&492574&1\\
+\texttt{0x01a2b3}&492398&1\\
+\bottomrule
+\end{tabular}
+\caption{Six graphs with parameters $(196,90,40,42)$.}\label{tab:196}
+\end{table}
+
+\section{Order 876}\label{sec:876}
+
+In this section $h=12$, $d=2$, $\varepsilon=1$ and $c=5$, so $\alpha=25$ and $ch=60$. With $73$ sites, $N=876$, and by Lemma~\ref{lem:principle} the Seidel matrix has eigenvalues $35$ and $-25$ and $G/25$ is the Gram matrix of an ETF in $\R^{365}$. Any Hadamard matrices of order $12$ will do; for definiteness, let $H_{12}$ be the bordered Paley matrix~\cite{Pal33}, with first row and column all ones and, below and to the right, the $11\times11$ matrix with entry $+1$ if $i-j$ is a nonzero square modulo $11$ and $-1$ otherwise, and take $H_s=H_{12}$ for every site.
+
+\subsection{The pieces}
+All pieces satisfy $X_i^2=5X_i$ (Figure~\ref{fig:pieces}).
+
+\begin{figure}[t]
+\centering
+\input{figures/fig_pieces.tikz}
+\caption{The pieces of Section~\ref{sec:876}. (a) A root tile $\Theta$: its slots are the ten edges of $K_5$, and two slots have a contact when the edges meet. A star (blue) is an eigenvector for $5$ and a circuit (orange) for $0$. (b) The five-triple piece $X_\Psi$: solid green lines join triples at cyclic distance $1$, dashed pink lines triples at distance $2$; each box is a triple of sites, with the slot of diagonal $3$ (vermilion) above the slot of diagonal $2$. (c) One class filling: the rows and columns are $\pi_0,\dots,\pi_{12}$; black marks the diagonal, orange the contacts made by $\Phi$ and blue those made by the root tile on $\pi_3,\dots,\pi_{12}$.}\label{fig:pieces}
+\end{figure}
+
+\emph{Root tiles.} Index the ten edges $ij$ ($0\le i<j\le4$) of $K_5$ lexicographically, and let $D$ be the $5\times10$ matrix whose column $ij$ is $e_i-e_j$. Then $DD^{\top}=5I-J$ and $JD=0$. The Gram matrix $\Theta=D^{\top}D$ of these roots of $A_4$ satisfies $\Theta^2=5\Theta$ and $(5I-\Theta)^2=5(5I-\Theta)$. The diagonals are $2$ and $3$, and off the diagonal both matrices have an entry $\pm1$ for edges sharing a vertex and $0$ for disjoint edges. Each slot of a tile will lie at a different site, so a tile makes single contacts only. For a vertex $a$ of $K_5$ the \emph{star} $D^{\top}e_a$ satisfies $\Theta D^{\top}e_a=5D^{\top}e_a$. For a directed circuit $O$ of $K_5$, written as its sequence of vertices, let $z_O$ have entry $+1$ on the edges traversed from the smaller to the larger end, $-1$ on those traversed the other way, and $0$ elsewhere; then $Dz_O=0$, so $\Theta z_O=0$. For $5I-\Theta$ the eigenvalues $5$ and $0$ are interchanged.
+
+\emph{The five-triple piece.} Put $Z_2=\diag(1,-1)$, $F_2=\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$ and $C_3=J_3-2I_3$. Index $30$ slots by $(g,i,k)$ with $g\in\Z_5$, $i\in\{0,1,2\}$ and $k\in\{0,1\}$: there are five \emph{triples} $g$ of three sites $i$, with two slots $k$ at each site. Let $\Psi$ be the block circulant matrix over $\Z_5$ whose $6\times6$ blocks at cyclic distance $0$, $1$ and $2$ are $I_3\otimes Z_2$, $C_3\otimes(F_2-Z_2)$ and $J_3\otimes Z_2-C_3\otimes F_2$.
+
+\begin{lemma}\label{lem:Y}
+$\Psi$ is symmetric and $\Psi^2=25I$, so $X_\Psi=\tfrac12(5I+\Psi)$ satisfies $X_\Psi^2=5X_\Psi$. At each site the two slots of $X_\Psi$ have diagonal entries $3$ (slot $0$) and $2$ (slot $1$) and no contact. Two sites in the same triple have no contact, and two sites in different triples have a half contact.
+\end{lemma}
+
+\begin{proof}
+Let $P_1,P_2$ be the distance-$1$ and distance-$2$ adjacency matrices of the $5$-cycle, so that
+$\Psi=I_5\otimes I_3\otimes Z_2+P_1\otimes C_3\otimes(F_2-Z_2)+P_2\otimes(J_3\otimes Z_2-C_3\otimes F_2)$.
+The matrices $P_1,P_2$ commute and so do $J_3,C_3$. On a common eigenspace, with eigenvalues $(\theta_1,\theta_2)$ of $(P_1,P_2)$ and $(\eta_1,\eta_2)$ of $(J_3,C_3)$, $\Psi$ acts as $(1-\theta_1\eta_2+\theta_2\eta_1)Z_2+(\theta_1-\theta_2)\eta_2F_2$, whose square is $(x^2+y^2)I$ for the two coefficients $x,y$, since $Z_2F_2+F_2Z_2=0$. For $(\theta_1,\theta_2)=(2,2)$ the operator is $5Z_2$. Otherwise $\theta_1+\theta_2=\theta_1\theta_2=-1$, and for $(\eta_1,\eta_2)=(3,1)$ and $(0,-2)$ the coefficients are $(2(\theta_2-\theta_1),\theta_1-\theta_2)$ and $(\theta_1-\theta_2,2(\theta_2-\theta_1))$, so $x^2+y^2=5(\theta_1-\theta_2)^2=5((\theta_1+\theta_2)^2-4\theta_1\theta_2)=25$. The statements about entries are read off the blocks: $I_3\otimes Z_2$ gives the diagonal entries $(5\pm1)/2$, and the blocks between two sites at distance $1$ and $2$ are $\pm\tfrac12(F_2-Z_2)$ and $\tfrac12(Z_2\mp F_2)$, halves of Hadamard matrices of order $2$.
+\end{proof}
+
+\emph{The sixteen-slot piece.} Let $\Phi$ be the symmetric $16\times16$ matrix whose lower triangle, including the diagonal, has the rows below (rows $1$--$8$ on the left, $9$--$16$ on the right), with $+$ and $-$ for $1$ and $-1$.
+\begin{center}\small\ttfamily
+\begin{tabular}{l@{\hspace{3em}}l}
+2 & 0+0000-02\\
++2 & 00+00-00-2\\
+++2 & 00+00-0-002\\
+++02 & 000+-000-0+2\\
++0+-2 & 000+-00-0+002\\
++0-+02 & 0000000+-+-003\\
++-00++2 & 0000000+-00+-{}-3\\
+0+0000-2 & 000000000+-{}-+-+3\\
+\end{tabular}
+\end{center}
+Direct multiplication gives $\Phi^2=5\Phi$. For thirteen sites $\pi_0,\dots,\pi_{12}$ we place $\Phi$ on slots at the sites
+\[
+(\pi_3,\pi_0,\pi_4,\pi_5,\pi_1,\pi_2,\pi_6,\pi_7,\pi_8,\pi_9,\pi_{10},\pi_{11},\pi_{12},\pi_1,\pi_2,\pi_0),
+\]
+so $\pi_0,\pi_1,\pi_2$ receive two slots each, with diagonal entries $2$ and $3$ and no contact, and the others one. The $48$ nonzero off-diagonal entries of the lower triangle join $48$ distinct pairs of sites: the three pairs among $\pi_0,\pi_1,\pi_2$, the $30$ pairs between $\{\pi_0,\pi_1,\pi_2\}$ and $\{\pi_3,\dots,\pi_{12}\}$, and $15$ pairs among $\pi_3,\dots,\pi_{12}$. Identify $\pi_3,\dots,\pi_{12}$ with the edges $02,34,13,14,03,23,01,12,04,24$ of $K_5$, in this order. Then these $15$ pairs are exactly the pairs of disjoint edges, so a root tile on $\pi_3,\dots,\pi_{12}$ with this labeling supplies the other $30$ pairs, and $\Phi$ together with that tile gives every pair of the thirteen sites exactly one contact.
+
+\subsection{Assembly}
+The sites are $\Z_{72}\cup\{\infty\}$. The \emph{class} of a finite site is its residue modulo $6$ (Figure~\ref{fig:cyclic}).
+
+\begin{figure}[t]
+\centering
+\input{figures/fig_cyclic.tikz}
+\caption{The $72$ finite sites of Section~\ref{sec:876}, colored by class modulo $6$ (key below), with $\infty$ at the center. (a) The ten sites of the translate $\Theta_0$ and its $30$ contacts; their circular lengths are $1,\dots,35$ without the multiples of $6$. (b) The $15$ sites of the replacement at $t=1$ form five equilateral triangles, the triples of the five-triple piece, one in each nonzero class; the triangle edges are not contacts.}\label{fig:cyclic}
+\end{figure}
+
+Put
+\[
+\beta=(\beta_{01},\beta_{02},\dots,\beta_{34})=(0,1,14,21,38,69,16,40,48,25)
+\]
+in lexicographic edge order. For $t\in\Z_{72}$, the \emph{translate} $\Theta_t$ is a copy of $\Theta$ placed on one slot at each of the sites $\beta_e+t$.
+
+\begin{lemma}\label{lem:diff}
+For the $30$ unordered pairs $\{e,f\}$ of edges of $K_5$ sharing a vertex, the circular distances between $\beta_e$ and $\beta_f$ in $\Z_{72}$ are the integers $1,\dots,35$ not divisible by $6$, each once. Consequently the $72$ translates give every pair of finite sites in different classes exactly one contact, and no pair in the same class. Every finite site lies in exactly ten translates.
+\end{lemma}
+
+\begin{proof}
+The first statement is a direct check. A tile has contacts exactly for incident edge pairs, so the translates link the pairs at each circular distance $1,\dots,35$ not divisible by $6$, each once. Distance $36$ and the multiples of $6$ are exactly the pairs inside a class. The ten entries of $\beta$ are distinct, so each site is $\beta_e+t$ for exactly one $t$ per edge $e$.
+\end{proof}
+
+\emph{Replacements.} Fix $t\in\{1,7,13\}$. The translates $\Theta_t,\Theta_{t+24},\Theta_{t+48}$ occupy the sites $\beta_e+t+24j$, $j=0,1,2$. The entries of $\beta$ reduce modulo $24$ to $0,1,14,21,14,21,16,16,0,1$, so each of the five residues $r=0,1,14,21,16$ occurs twice, and the three translates occupy the $15$ sites of the five triples $\{t+r,t+r+24,t+r+48\}$, two slots at each site. Number the triples in the order of $r$ just given and the sites of each triple as $t+r,t+r+24,t+r+48$, reduced modulo $72$. Each translate makes $30$ contacts and none inside a triple (a triple lies in one class), so the three translates link $90$ pairs of sites in different triples, each once by Lemma~\ref{lem:diff}; there are exactly $\binom{5}{2}\cdot9=90$ such pairs. We remove the three translates and put a copy of $X_\Psi$ on the same $30$ slots. By Lemma~\ref{lem:Y} the linked pairs are unchanged. The $15$ sites now carry a slot with diagonal $3$; we call them \emph{marked}. The three values of $t$ give disjoint sets of marked sites, since $t+r$ runs through $15$ distinct residues modulo $24$. As $t+r\equiv1,\dots,5\pmod 6$, each class $\kappa\in\{1,\dots,5\}$ contains nine marked sites and class $0$ none.
+
+\emph{Class fillings.} For each class $\kappa$, list its $12$ sites and $\infty$ as $\pi_0,\dots,\pi_{12}$: for $\kappa>0$ the three unmarked sites in increasing order, then the nine marked sites in increasing order, then $\infty$, and for $\kappa=0$
+\[
+(\pi_0,\dots,\pi_{12})=(0,12,18,30,6,36,42,54,24,48,60,\infty,66).
+\]
+Place a copy of $\Phi$ on these sites as above, together with a root tile on $\pi_3,\dots,\pi_{12}$ with the edge labeling given there, using $\Theta$ if $\kappa>0$ and $5I-\Theta$ if $\kappa=0$. Let $X$ be the direct sum of all pieces: $63$ translates, three copies of $X_\Psi$, six copies of $\Phi$ and six root tiles.
+
+\begin{proposition}\label{prop:rules}
+$X$ is an $876\times876$ matrix satisfying (R1)--(R3) with $h=12$, $d=2$, $\varepsilon=1$ and $c=5$.
+\end{proposition}
+
+\begin{proof}
+(R1) holds piece by piece. An unmarked finite site lies in ten translates and gets two slots from its class filling. A marked site lies in eight remaining translates and gets two slots from its replacement and two from its class filling. The site $\infty$ gets two slots from each of the six class fillings. So every site has $12$ slots. Translates and $\Theta$ have diagonal $2$, and each copy of $\Phi$ puts a single $3$ at $\pi_0,\pi_1,\pi_2$. In a class $\kappa>0$, an unmarked site is one of $\pi_0,\pi_1,\pi_2$ and gets its $3$ from $\Phi$, and a marked site gets its $3$ from $X_\Psi$. In class $0$, $\pi_0,\pi_1,\pi_2$ get their $3$ from $\Phi$, and $\pi_3,\dots,\pi_{12}$, including $\infty$, from $5I-\Theta$. No piece links two slots at the same site, so $X_{ss}=2I+E_{jj}$, which is (R2). For (R3), a pair of finite sites in different classes has exactly one contact, from a translate or a replacement, and a pair inside a class, or a finite site together with $\infty$, has exactly one contact from the filling of that class, a single one.
+\end{proof}
+
+\subsection{Two sign vectors}
+By Lemma~\ref{lem:sign}(a) it suffices to find vectors $w$ with one entry $\pm1$ per site and $Xw=\theta w$ for $\theta=5$ and $\theta=0$. Since $X$ is a direct sum, we may choose on each piece either zero or a local eigenvector. All shifts below satisfy $t\not\equiv1,7,13\pmod{24}$, so they index translates that were not replaced.
+
+\begin{proposition}\label{prop:signs}
+Each of the following two vectors has exactly one entry $\pm1$ at every site.
+\begin{enumerate}
+\item[(a)] Let $w_+$ be the star at the indicated center on the translates
+\[
+\begin{array}{c|rrrrrrrrrrrrrrrrr}
+t&10&11&23&32&33&36&39&41&43&50&51&53&59&62&68&69&70\\\hline
+\text{center}&4&1&1&0&2&2&2&0&0&1&0&2&1&2&0&4&1
+\end{array}
+\]
+together with the circuit $01234$ on the class-$0$ tile $5I-\Theta$, and zero elsewhere. Then $Xw_+=5w_+$.
+\item[(b)] Let $w_-$ be the indicated circuit on the translates
+\[
+\begin{array}{c|rrrrrrrrrr}
+t&3&6&10&11&16&17&18&19&20&21\\
+\text{circuit}&0243&0234&0123&013&124&123&134&034&124&012\\\hline
+t&22&23&28&29&38&50&56&59&60&69\\
+\text{circuit}&1324&123&034&012&023&1243&014&0243&034&01324
+\end{array}
+\]
+together with the circuit $04213$ on the class-$5$ tile $\Theta$, and zero elsewhere. Then $Xw_-=0$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+The local eigenvalues are those of the root tiles. A star has four nonzero entries, at the sites $\beta_e+t$ for the edges $e$ at its center. Adding the shifts in (a) to the corresponding entries of $\beta$ gives $68$ finite sites, namely all finite sites except $6,24,48,60$, each once. On the class-$0$ tile the circuit $01234$ uses the edges $01,12,23,34,04$, which are $\pi_9,\pi_{10},\pi_8,\pi_4,\pi_{11}$, the sites $48,60,24,6,\infty$. In (b) the circuits have lengths summing to $68$, and their sites are all finite sites except $23,41,65,71$, each once. In class $5$ the marked sites are $5,17,23,29,41,47,53,65,71$, so $(\pi_0,\dots,\pi_{12})=(11,35,59,5,17,23,29,41,47,53,65,71,\infty)$, and the circuit $04213$ uses the edges $04,24,12,13,03$, which are $\pi_{11},\pi_{12},\pi_{10},\pi_5,\pi_7$, the sites $71,\infty,65,23,41$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:876}, existence]
+By Proposition~\ref{prop:rules} and Lemma~\ref{lem:principle}, $S=G-25I$ satisfies $S^2=10S+875I$ and $G/25$ is the Gram matrix of an ETF of $876$ vectors in $\R^{365}$. By Proposition~\ref{prop:signs} and Lemma~\ref{lem:sign}(a), $v_\pm=Hw_\pm$ are $\pm1$ vectors with $Sv_+=35v_+$ and $Sv_-=-25v_-$. Let $S_\pm=D_{v_\pm}SD_{v_\pm}$ and $A_\pm=\tfrac12(J-I-S_\pm)$, of degrees $420$ and $450$. Separately, switch $S$ so that its first row is $+1$ off the diagonal and delete the first row and column; this gives the \emph{descendant} $S_0$ of order $875$, with $S_0\one=10\cdot\one$ and $S_0^2=10S_0+875I-J$~\cite{Sei76,Tay77}, and we put $A_0=\tfrac12(J-I-S_0)$, of degree $432$. Substituting these identities gives $A^2=216I-6A+\mu J$ with $\mu=216,204,234$ for $A=A_0,A_+,A_-$, the strongly regular identities for $(875,432,210,216)$, $(876,420,198,204)$ and $(876,450,228,234)$. Complements give the other three parameter sets.
+\end{proof}
+
+\subsection{Counting}\label{sec:count876}
+The construction does not fix which column of $H_s$ goes with which slot. For $\sigma=(\sigma_s)_s$ with each $\sigma_s$ a $12\times12$ permutation matrix, put $H_\sigma=\bigoplus_sH_{12}\sigma_s$, $G_\sigma=H_\sigma XH_\sigma^{\top}$ and $S_\sigma=G_\sigma-25I$, and let $\Omega_\sigma$ be the two-graph of $S_\sigma$. The existence proof applies to every $\sigma$. A graph determines its two-graph (for the descendant, after adding an isolated vertex), and isomorphism of real ETFs is isomorphism of two-graphs~\cite{Sei76,HP04}, so it suffices to show that the two-graphs $\Omega_\sigma$ fall into at least $5040^{73}$ isomorphism classes.
+
+\emph{Flat sets.} Write $S_{x,U}$ for the restriction of row $x$ of a Seidel matrix to a set $U$ of vertices. Call a $12$-set $U$ \emph{flat} if $\langle S_{x,U},S_{y,U}\rangle\in\{0,\pm12\}$ for all $x,y\notin U$. Switching multiplies $S_{x,U}$ by a sign and by a diagonal sign matrix that does not depend on $x$, so flatness depends only on the two-graph. Every site $U_t$ is flat: for $x\notin U_t$, the restriction $S_{x,U_t}$ is $\pm$ a column of $H_t$ (for a half contact, by the proof of Lemma~\ref{lem:principle}), and the columns of $H_t$ are pairwise orthogonal.
+
+\emph{Clean sites and weight vectors.} Let $U$ be a $12$-set of vertices with parts $U\cap U_s$ of sizes $n_s$, and let $T_U$ be the set of sites with $n_s>0$. A site $r$ is \emph{clean} for $T_U$ if $r\notin T_U$ and every $s\in T_U$ has a single contact with $r$; this depends only on $T_U$. Then let $k_s$ be the slot of $r$ that carries its contact with $s$, and define the \emph{weight vector} $\omega\in\Z_{\ge0}^{12}$ by $\omega_k=\sum_{s:\,k_s=k}n_s$. For $x\ne y$ in $U_r$ the restriction $S_{x,U}$ equals $\pm h_{k_s}(x)$ times a fixed vector on each part, where $h_k$ is column $k$ of $H_r$, so
+\begin{equation}\label{eq:weight}
+\langle S_{x,U},S_{y,U}\rangle=\langle\omega,\,H_r(x,\cdot)\circ H_r(y,\cdot)\rangle .
+\end{equation}
+Call a site $r$ \emph{good} for an ordered pair of sites $(s,t)$ if $r\notin\{s,t\}$, its contacts with $s$ and $t$ are single, and they use different slots of $r$.
+
+\begin{lemma}\label{lem:facts}
+The following hold.
+\begin{enumerate}
+\item[(F1)] Let $\omega\in\Z_{\ge0}^{12}$ with $\sum_k\omega_k=12$, and suppose $\langle\omega,H(x,\cdot)\circ H(y,\cdot)\rangle\in\{0,\pm12\}$ for every pair of distinct rows $x,y$ of $H=H_{12}$. Then $\omega$ is $12e_k$, $6e_k+6e_l$ with $k\ne l$, or $\one$.
+\item[(F2)] There are no $6$ rows and $4$ distinct columns of $H_{12}$ whose restrictions to these rows are pairwise orthogonal or equal up to sign.
+\item[(F3)] For every ordered pair $(s,t)$ of sites, the sites good for $(s,t)$ use at least $9$ distinct slots of $s$ for their contacts with $s$.
+\item[(F4)] For any three distinct sites other than the $24$ triples $\{x,x+24,x+48\}$, $x\in\Z_{72}$, at least $9$ further unmarked sites have their contacts with the three sites at three different slots.
+\item[(F5)] For each triple $T=\{x,x+24,x+48\}$ and each choice of positive sizes $(n_s)_{s\in T}$ with sum $12$, some site clean for $T$ has a weight vector not of the three forms in (F1).
+\item[(F6)] There is no set $\Pi$ of $12$ sites such that every site clean for $\Pi$ has weight vector, for $n_s=1$ on $\Pi$, of one of the three forms in (F1).
+\item[(F7)] The only permutation of the slots that maps sites to sites and preserves the diagonal of $X$ and the absolute values of its entries is the identity.
+\end{enumerate}
+\end{lemma}
+
+The statements (F1) and (F2) are invariant under permuting and negating rows and columns, so they hold for every $H_{12}\sigma_s$; they are exhaustive checks over $1{,}352{,}078$ vectors and over the $924$ sets of $6$ rows. (F3)--(F5) are direct enumerations on $X$, and (F7) is a computation with bliss~\cite{JK07}. For (F6), branch on the least unmarked site $r_0\notin\Pi$, so that all smaller unmarked sites lie in $\Pi$. Unmarked sites have only single contacts, and each of their slots carries contacts with exactly $6$ sites, so $r_0$ is clean and $12e_k$ is impossible at it. Hence $\Pi$ is the union of two of the $12$ classes of sites sorted by the slot of $r_0$ carrying the contact, or a transversal of these classes; a backtracking search over these cases ($3{,}681$ nodes), checking every site at the leaves, finds no solution.
+
+\begin{lemma}\label{lem:flat}
+For every $\sigma$, the flat sets of $\Omega_\sigma$ are exactly the $73$ sites.
+\end{lemma}
+
+\begin{proof}
+Let $U$ be flat. If $|T_U|=1$, $U$ is a site. For every clean site $r$, \eqref{eq:weight} and (F1) show that $\omega$ is one of the three forms; which slot of $r$ carries a contact does not depend on $\sigma$, so this is a condition on the sizes $n_s$ that depends only on $X$.
+
+Suppose $|T_U|\ge3$. If all $n_s=1$, then $|T_U|=12$, excluded by (F6). Otherwise $|T_U|\le11$. If $T_U$ is a triple $\{x,x+24,x+48\}$, (F5) applies. Otherwise $T_U$ contains three sites not of this form, because these $24$ triples are pairwise disjoint. By (F4), at least $9$ unmarked sites meet these three through three different slots, and at most $|T_U|-3\le8$ of them lie in $T_U$. One of them, $r$, is therefore clean, and its weight vector has at least three nonzero entries. By (F1) it is $\one$, so all $n_s=1$, a contradiction.
+
+Hence $T_U=\{s,t\}$. A site good for $(s,t)$ is clean, and such sites exist by (F3). Its weight vector is $n_se_k+n_te_l$ with $k\ne l$, which forces $n_s=n_t=6$. For a good site $r$, let $a_r$ and $a'_r$ be the columns of $H_s$ and $H_t$ carrying the contacts with $r$, restricted to $U\cap U_s$ and $U\cap U_t$. As $x$ runs over $U_r$, $S_{x,U}$ is $(\pm a_r,\pm a'_r)$ with relative sign $\pm h_k(x)h_l(x)$, where $k\ne l$ are the two slots of $r$; since columns $k$ and $l$ of $H_r$ are orthogonal, both relative signs occur. For two good sites $r,r'$, flatness applied to suitable $x\in U_r$, $y\in U_{r'}$ gives $\langle a_r,a_{r'}\rangle\pm\langle a'_r,a'_{r'}\rangle\in\{0,\pm12\}$ for both signs. Both inner products have absolute value at most $6$, so $|\langle a_r,a_{r'}\rangle|\in\{0,6\}$. Hence the columns of $H_s$ used by good sites are pairwise orthogonal or equal up to sign on the $6$ rows $U\cap U_s$. Distinct slots of $s$ carry distinct columns, so (F3) gives at least $9$ such columns, contradicting (F2).
+\end{proof}
+
+An automorphism of $H_{12}$ is a pair $(P,P')$ of signed permutation matrices with $PH_{12}=H_{12}P'$; these form a group of order $190{,}080$~\cite{Hall62}. Let $\mathcal C$ be the group of permutation matrices obtained from the matrices $P'$ by forgetting signs. As $(-I,-I)$ maps to the identity, $|\mathcal C|\le95{,}040$ (in fact $\mathcal C\cong M_{12}$~\cite{Hall62}).
+
+\begin{proof}[Proof of Theorem~\ref{thm:876}, count]
+We show that $\Omega_\sigma\cong\Omega_\tau$ implies $\tau_s\sigma_s^{\top}\in\mathcal C$ for every site $s$. Then each isomorphism class contains at most $|\mathcal C|^{73}$ of the $(12!)^{73}$ choices of $\sigma$, which gives at least $(12!/95{,}040)^{73}=5040^{73}$ classes.
+
+An isomorphism of two-graphs is a signed permutation matrix $Q$ with $G_\tau=QG_\sigma Q^{\top}$. By Lemma~\ref{lem:flat}, $Q$ maps sites to sites; let $Q_s$ be its block from $s$ to $\rho(s)$. Put $W=H_\tau^{\top}QH_\sigma/12$. Then $W$ is orthogonal, $WXW^{\top}=X$, and $W$ maps the slots at $s$ to the slots at $\rho(s)$ by a block $W_s$. Comparing diagonal blocks gives $W_s(2I+E_{jj})W_s^{\top}=2I+E_{j'j'}$, so $W_s$ maps $e_j$ for the heavy slot to $\pm$ a basis vector. If $X_{st}=\pm E_{jk}$ is a single contact, then $X_{\rho(s)\rho(t)}=\pm(W_se_j)(W_te_k)^{\top}$ has rank one; a half contact has rank two, so this is a single contact and $W_se_j$ is $\pm$ a basis vector. Every slot outside the replacements carries a single contact. At a marked site the two slots of $X_\Psi$ are the heavy slot, already mapped to $\pm$ a basis vector, and slot~$1$; as $W_s$ is orthogonal and the other eleven slots are mapped to $\pm$ basis vectors, slot~$1$ goes to $\pm$ the remaining one. So every $W_s$ is a signed permutation matrix, and forgetting signs, $W$ is a permutation of the slots as in (F7). Hence $\rho=\mathrm{id}$ and every $W_s$ is a diagonal sign matrix. Now $W_s=\tau_s^{\top}P'_s\sigma_s$ with $P'_s=H_{12}^{\top}Q_sH_{12}/12$, so $P'_s=\tau_sW_s\sigma_s^{\top}$ is a signed permutation matrix with $Q_sH_{12}=H_{12}P'_s$. Thus $(Q_s,P'_s)$ is an automorphism of $H_{12}$ and $\tau_s\sigma_s^{\top}\in\mathcal C$.
+\end{proof}
+
+\emph{Examples.} For the graphs of this section in the repository, which fixes the order of the slots and vertices, bliss gives trivial automorphism groups. Brouwer's table asks whether $\srg(875,432,210,216)$ is the point graph of a partial geometry $pg(24,17,12)$~\cite{Bos63}; such a graph has every vertex on $18$ cliques of size $25$, the Delsarte bound~\cite{Del73}. In each graph of order $875$ in the repository, the neighborhood of vertex $0$ has clique number $12<24$ (computed with igraph~\cite{CN06}), so it is not such a point graph. The repository also contains seven further variants of order $876$.
+
+\section{Remarks}\label{sec:remarks}
+
+Lemma~\ref{lem:principle} with $\varepsilon=-1$ contains the Steiner ETFs of Fickus, Mixon and Tremain~\cite{FMT12}: for a Steiner system $S(2,k,v)$ with replication number $r$ such that a Hadamard matrix of order $r+1$ exists, take the points as sites, $h=r+1$, a copy of $J_k$ on one slot at each point of every block, and diagonal $0$ on the remaining slot ($d=1$, $c=k$, $\alpha=r$). The Tremain ETFs~\cite{FJMP18} and the ETFs from group divisible designs~\cite{FJ19} also combine a design with Hadamard matrices. Here there is no underlying design: the pieces are not all-ones blocks, the heavy slot carries $+1$ instead of an empty slot, and the base need only give each pair of sites one contact. A related local rule, with tiles signed by roots of type $A$ over a graph or a Steiner system, gave the parameters $(400,168,68,72)$ and $(496,231,102,112)$~\cite{P400,P496}.
+
+For $\RSHCD(4u^2,-)$, Corollary~\ref{cor:hadamard} needs $\alpha=2u-1$ and $ch=4u$. With $h=4$ and odd $u$ this means $d=(u-1)/2$, $\varepsilon=1$, $c=u$ and $u^2$ sites; Theorem~\ref{thm:196} is $u=7$. The open cases $u=11,13,15,17$ of $\RSHCD(4u^2,-)$ have this arithmetic, but we do not know suitable pieces.
+
+\section*{Data and verification}
+The repository \url{https://github.com/dylan-plummer/srg196}, archived at \url{https://doi.org/10.5281/zenodo.25167340}, contains all graphs in graph6 format, the matrix $M$, the list of all $99{,}952$ classes, generators, and verification scripts, including independent reconstructions of $X$ from this note that, with the slot and vertex order documented there, reproduce every graph file bit for bit, and the checks of Lemmas~\ref{lem:facts196} and~\ref{lem:facts}. Software: Python with NumPy and igraph~\cite{CN06} (bliss~\cite{JK07}); (F6) was cross-checked with the CP-SAT solver of OR-Tools~9.15~\cite{ORT}.
+
+\section*{Use of AI}
+Both constructions were found by GPT~6.3 Astra (OpenAI), including the local principle with these parameters, the pieces, the eigenvectors and the count of Theorem~\ref{thm:count196}. The independent audits, the count in Theorem~\ref{thm:876} with its computations, the figures and a first draft of this text were produced with Claude Opus~5.5 (Anthropic). The author has verified every proof and every computational claim.
+
+\begin{thebibliography}{99}
+\bibitem{Bos63} R.~C.~Bose, Strongly regular graphs, partial geometries and partially balanced designs, \emph{Pacific J. Math.} 13 (1963) 389--419.
+\bibitem{BH12} A.~E.~Brouwer and W.~H.~Haemers, \emph{Spectra of Graphs}, Springer, New York, 2012; errata at \url{https://homepages.cwi.nl/~aeb/math/ipm/}.
+\bibitem{BrTab} A.~E.~Brouwer, Parameters of strongly regular graphs, \url{https://aeb.win.tue.nl/graphs/srg/srgtab.html}, accessed 13 December 2026.
+\bibitem{CP17} N.~Cohen and D.~V.~Pasechnik, Implementing Brouwer's database of strongly regular graphs, \emph{Des. Codes Cryptogr.} 84 (2017) 223--235.
+\bibitem{CN06} G.~Cs\'ardi and T.~Nepusz, The igraph software package for complex network research, \emph{InterJournal Complex Systems} 1695 (2006).
+\bibitem{Del73} P.~Delsarte, An algebraic approach to the association schemes of coding theory, \emph{Philips Res. Rep. Suppl.} 10 (1973).
+\bibitem{FJ19} M.~Fickus and J.~Jasper, Equiangular tight frames from group divisible designs, \emph{Des. Codes Cryptogr.} 87 (2019) 1673--1697.
+\bibitem{FJMP18} M.~Fickus, J.~Jasper, D.~G.~Mixon and J.~Peterson, Tremain equiangular tight frames, \emph{J. Combin. Theory Ser. A} 153 (2018) 54--66.
+\bibitem{FM16} M.~Fickus and D.~G.~Mixon, Tables of the existence of equiangular tight frames, arXiv:1504.00253v2, 2016.
+\bibitem{FMT12} M.~Fickus, D.~G.~Mixon and J.~C.~Tremain, Steiner equiangular tight frames, \emph{Linear Algebra Appl.} 436 (2012) 1014--1027.
+\bibitem{GS70} J.-M.~Goethals and J.~J.~Seidel, Strongly regular graphs derived from combinatorial designs, \emph{Canad. J. Math.} 22 (1970) 597--614.
+\bibitem{Hall62} M.~Hall, Jr., Note on the Mathieu group $M_{12}$, \emph{Arch. Math.} 13 (1962) 334--340.
+\bibitem{HP04} R.~B.~Holmes and V.~I.~Paulsen, Optimal frames for erasures, \emph{Linear Algebra Appl.} 377 (2004) 31--51.
+\bibitem{IS06} Y.~J.~Ionin and M.~S.~Shrikhande, \emph{Combinatorics of Symmetric Designs}, Cambridge University Press, 2006.
+\bibitem{JK03} L.~K.~J{\o}rgensen and M.~Klin, Switching of edges in strongly regular graphs. I. A family of partial difference sets on $100$ vertices, \emph{Electron. J. Combin.} 10 (2003) \#R17.
+\bibitem{JK07} T.~Junttila and P.~Kaski, Engineering an efficient canonical labeling tool for large and sparse graphs, in \emph{Proc. ALENEX 2007}, SIAM, 2007, 135--149.
+\bibitem{Pal33} R.~E.~A.~C.~Paley, On orthogonal matrices, \emph{J. Math. Phys.} 12 (1933) 311--320.
+\bibitem{ORT} L.~Perron and F.~Didier, CP-SAT, Google OR-Tools, version 9.15, \url{https://developers.google.com/optimization}.
+\bibitem{P400} D.~Plummer, Strongly regular graphs with parameters $(400,168,68,72)$, Zenodo, 2026, \url{https://doi.org/10.5281/zenodo.25157309}.
+\bibitem{P496} D.~Plummer, Strongly regular graphs with parameters $(496,231,102,112)$, Zenodo, 2026, \url{https://doi.org/10.5281/zenodo.25157290}.
+\bibitem{Sei76} J.~J.~Seidel, A survey of two-graphs, in \emph{Colloquio Internazionale sulle Teorie Combinatorie (Roma, 1973)}, Tomo I, Accad. Naz. Lincei, Rome, 1976, 481--511.
+\bibitem{Tay77} D.~E.~Taylor, Regular $2$-graphs, \emph{Proc. London Math. Soc. (3)} 35 (1977) 257--274.
+\end{thebibliography}
+
+\end{document}

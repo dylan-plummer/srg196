@@ -1,0 +1,9 @@
+note/*.aux
+note/*.log
+note/*.out
+note/build.log
+note/png/
+__pycache__/
+*.pyc
+*.npy
+verify/876/independent/aut_h0.g

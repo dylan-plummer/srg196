@@ -1,0 +1,44 @@
+% Figure: the 72 finite sites on a circle, colored by class (residue mod 6), and infinity at the center.
+% (a) the translate tau_0 and its 30 couplings; (b) the replacement for t = 1: five equilateral triangles.
+\begin{tikzpicture}[font=\small,
+  site/.style={circle, draw=black!60, inner sep=0pt, minimum size=1.9mm},
+  hit/.style={circle, draw=black, very thick, inner sep=0pt, minimum size=2.7mm}]
+\def\R{2.35}
+\newcommand{\gcol}[1]{\ifcase#1 pA\or pB\or pC\or pD\or black!45\or pF\fi}
+% ---------- (a)
+\begin{scope}
+  % couplings of tau_0: pairs of incident edges of K5
+  \foreach \u/\v in {0/1,0/14,0/21,0/38,0/69,0/16,1/14,1/21,1/38,1/40,1/48,14/21,14/69,14/40,14/25,21/16,21/48,21/25,38/69,38/16,38/40,38/48,69/16,69/40,69/25,16/48,16/25,40/48,40/25,48/25}
+    \draw[gray!55] (90-5*\u:\R) -- (90-5*\v:\R);
+  \foreach \i in {0,...,71} {
+    \pgfmathtruncatemacro{\g}{mod(\i,6)}
+    \node[site, fill=\gcol{\g}] at (90-5*\i:\R) {};}
+  \foreach \i in {0,1,14,21,38,69,16,40,48,25} {
+    \pgfmathtruncatemacro{\g}{mod(\i,6)}
+    \node[hit, fill=\gcol{\g}] at (90-5*\i:\R) {};
+    \node[font=\scriptsize] at (90-5*\i:\R+0.42) {\i};}
+  \node[circle, draw, fill=white, inner sep=1pt, font=\scriptsize] at (0,0) {$\infty$};
+  \node[align=center] at (0,-3.35) {(a) the translate $\Theta_0$ and its $30$ contacts};
+\end{scope}
+% ---------- (b)
+\begin{scope}[xshift=6.6cm]
+  \foreach \b/\c in {0/pB,1/pC,14/pD,21/pE,16/pF} {
+    \pgfmathtruncatemacro{\x}{1+\b}
+    \draw[\c, very thick] (90-5*\x:\R) -- (90-5*\x-120:\R) -- (90-5*\x-240:\R) -- cycle;}
+  \foreach \i in {0,...,71} {
+    \pgfmathtruncatemacro{\g}{mod(\i,6)}
+    \node[site, fill=\gcol{\g}] at (90-5*\i:\R) {};}
+  \foreach \i in {1,25,49, 2,26,50, 15,39,63, 22,46,70, 17,41,65} {
+    \pgfmathtruncatemacro{\g}{mod(\i,6)}
+    \node[hit, fill=\gcol{\g}] at (90-5*\i:\R) {};}
+  \foreach \i in {1,2,15,22,17} \node[font=\scriptsize] at (90-5*\i:\R+0.42) {\i};
+  \node[circle, draw, fill=white, inner sep=1pt, font=\scriptsize] at (0,0) {$\infty$};
+  \node[align=center] at (0,-3.35) {(b) the replacement at $t=1$: five triples};
+\end{scope}
+% legend
+\begin{scope}[yshift=-4.1cm, xshift=-1.2cm]
+  \foreach \g in {0,...,5} {
+    \node[site, fill=\gcol{\g}] at (1.75*\g,0) {};
+    \node[font=\scriptsize, anchor=west] at (1.75*\g+0.12,0) {class $\g$};}
+\end{scope}
+\end{tikzpicture}

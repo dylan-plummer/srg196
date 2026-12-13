@@ -1,0 +1,8 @@
+X^2=7X ok; rank 13 eig [np.float64(-0.0), np.float64(7.0)]
+Y: diag blocks 3I+e0e0^T, every site pair exactly one +-1 link
+Yw=7w ok
+all 21 lifts are isomorphisms on 6 masks
+orbits 99952
+distinct canonical forms 99952 time 5289
+aut distribution [(1, 99822), (3, 126), (7, 2), (21, 2)]
+aut*orbit==21 always: True

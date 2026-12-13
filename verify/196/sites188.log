@@ -1,0 +1,13 @@
+X^2=7X ok; rank 13 eig [np.float64(-0.0), np.float64(7.0)]
+Y: diag blocks 3I+e0e0^T, every site pair exactly one +-1 link
+Yw=7w ok
+0x0 True 49 0
+0x1fffff True 49 0
+0x49249 True 49 0
+0x7 True 49 0
+0x1 True 49 0
+0x1a2b3 True 49 0
+0x19f7d8 True 49 0
+0x2bda3 True 49 0
+0x5bdfa True 49 0
+0x793f3 True 49 0
